@@ -8,6 +8,8 @@ config.update({
     "deep_think_llm": os.environ.get("LLM_MODEL", "deepseek-v4.1-flash"),
     "quick_think_llm": os.environ.get("LLM_MODEL", "deepseek-v4.1-flash"),
     "max_debate_rounds": 1,
+    "llm_max_retries": 6,
+    "llm_retry_delay": 15,
     "max_risk_discuss_rounds": 1,
     "output_language": "Chinese",
     "role_llms": {

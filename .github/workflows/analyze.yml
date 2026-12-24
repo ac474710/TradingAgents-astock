@@ -1,0 +1,31 @@
+name: TradingAgents A股深度分析
+on:
+  workflow_dispatch:
+    inputs:
+      stocks:
+        description: 股票代码，逗号分隔
+        default: "000568,000538"
+      trade_date:
+        description: 分析日期 YYYY-MM-DD，空为今天
+        default: ""
+  schedule:
+    - cron: "0 6 * * 0"
+jobs:
+  analyze:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - run: pip install -e .
+    - run: python run_analysis.py
+      env:
+        OPENAI_API_KEY: ${{ secrets.INFERAFT_API_KEY }}
+        STOCKS: ${{ inputs.stocks || '000568,000538' }}
+        TRADE_DATE: ${{ inputs.trade_date }}
+    - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: reports/

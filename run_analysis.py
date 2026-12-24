@@ -10,7 +10,12 @@ config.update({
     "max_debate_rounds": 1,
     "max_risk_discuss_rounds": 1,
     "output_language": "Chinese",
-    "role_llms": {"bear": {"provider": "glm", "model": "glm-4.7-flash"}},
+    "role_llms": {
+        "bear": {"provider": "glm", "model": "glm-4.7-flash"},
+        "research_manager": {"provider": "openai_compatible", "model": "gpt-6-1-sol", "backend_url": "https://coarena.ai/api/v1", "api_key": os.environ.get("COARENA_API_KEY")},
+        "risk_conservative": {"provider": "google", "model": "gemini-2.5-flash"},
+        "portfolio_manager": {"provider": "openai_compatible", "model": "gpt-6-luna", "backend_url": "https://coarena.ai/api/v1", "api_key": os.environ.get("COARENA_API_KEY")},
+    },
 })
 stocks = [s.strip() for s in os.environ.get("STOCKS", "000568,000538").split(",") if s.strip()]
 date = os.environ.get("TRADE_DATE") or datetime.date.today().isoformat()

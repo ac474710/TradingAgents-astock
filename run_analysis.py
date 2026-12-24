@@ -13,7 +13,7 @@ config.update({
     "role_llms": {
         "bear": {"provider": "glm", "model": "glm-4.7-flash"},
         "research_manager": {"provider": "openai_compatible", "model": "gpt-6-1-sol", "backend_url": "https://coarena.ai/api/v1", "api_key": os.environ.get("COARENA_API_KEY")},
-        "risk_conservative": {"provider": "google", "model": "gemini-3.8-flash"},
+        "risk_conservative": {"provider": "openai_compatible", "model": "gemini-3.8-flash", "backend_url": "https://generativelanguage.googleapis.com/v1beta/openai/", "api_key": os.environ.get("GOOGLE_API_KEY")},
         "portfolio_manager": {"provider": "openai_compatible", "model": "gpt-6-luna", "backend_url": "https://coarena.ai/api/v1", "api_key": os.environ.get("COARENA_API_KEY")},
     },
 })

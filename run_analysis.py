@@ -24,6 +24,7 @@ config.update({
 stocks = [s.strip() for s in os.environ.get("STOCKS", "000568,000538").split(",") if s.strip()]
 date = os.environ.get("TRADE_DATE") or datetime.date.today().isoformat()
 ta = TradingAgentsGraph(debug=False, config=config)
+ta.propagator.max_recur_limit = 200
 os.makedirs("reports", exist_ok=True)
 for stock in stocks:
     print(f"=== {stock} {date} ===", flush=True)

@@ -11,6 +11,8 @@ config.update({
     "llm_max_retries": 6,
     "llm_retry_delay": 15,
     "max_risk_discuss_rounds": 1,
+    "max_recur_limit": 200,
+    "max_tokens": 16000,
     "output_language": "Chinese",
     "role_llms": {
         "bear": {"provider": "glm", "model": "glm-4.7-flash"},
